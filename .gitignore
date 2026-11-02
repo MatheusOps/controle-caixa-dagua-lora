@@ -1,0 +1,14 @@
+.pio/
+.vscode/
+__pycache__/
+*.pyc
+*.elf
+*.bin
+*.log
+.env
+.env.*
+!.env.example
+include/secrets.h
+include/secrets.local.h
+artifacts/
+# config.h é rastreado. Não versionar alterações com chave privada.

@@ -1,0 +1,17 @@
+Execução local em 02/11/2026
+Comando: bash tests/run.sh
+Diretório: raiz do projeto 0.4 extraído
+Exit code: 0
+Saída capturada da execução:
+
+Policy / protocol tests passed
+57 assertions
+Firmware role 1: integration / authentication passed
+Firmware role 2: integration / authentication passed
+Firmware role 3: integration / authentication passed
+Firmware role 3: integration / authentication passed
+
+O quarto teste de firmware é NODE_ROLE=3 com RELAY_BENCH_TEST=1.
+Compilação nativa: -std=c++17 -Wall -Wextra -Werror
+Sanitizadores: undefined,address; ASAN_OPTIONS=detect_leaks=0.
+Placas físicas e compilação cruzada ESP32-C3 não foram usadas neste ensaio.
