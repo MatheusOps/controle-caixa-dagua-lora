@@ -1,0 +1,10 @@
+Firmware 0.5.2
+Comando: bash tests/run.sh
+Policy / protocol tests passed
+99 assertions
+Firmware role 1: integration / authentication passed
+Firmware role 2: integration / authentication passed
+Firmware role 3: integration / authentication passed
+Firmware role 3 (RELAY_BENCH_TEST=1): integration / authentication passed
+
+Simulacao nativa; nao comprova comportamento fisico, compilacao ESP32 ou transmissao LoRa real.

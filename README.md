@@ -1,8 +1,14 @@
 # Controle de caixa d’água com ESP32-C3 e LoRa
 
-Três ESP32-C3 (**CASA**, **CAIXA** e **BOMBA**) comunicam-se por LoRa para monitorar e comandar o enchimento de uma caixa d’água. Firmware **0.5.1**, baseado no ZIP 0.4; limite automático atualizado para **4 horas** em **18/11/2026**. Para aplicar este limite, regrave a **BOMBA**, usando o mesmo ambiente que ela já utiliza; CASA e CAIXA continuam compatíveis. O manual permanece em 10 minutos.
+Três ESP32-C3 (**CASA**, **CAIXA** e **BOMBA**) comunicam-se por LoRa para monitorar e comandar o enchimento de uma caixa d’água. Firmware **0.5.2**, baseado no ZIP 0.4; automático com limite de **4 horas**, reconhecimento de falhas em ON→OFF e manual sem espera entre partidas em **18/11/2026**. Para aplicar estas mudanças, regrave a **BOMBA**, usando o mesmo ambiente que ela já utiliza; CASA e CAIXA continuam compatíveis. O manual permanece em 10 minutos.
 
 **Situação: protótipo de bancada.** Comunicação e comando manual do relé foram confirmados no histórico do usuário. Hidráulica, contator, proteções e motor ainda não têm validação registrada. A revisão 0.5 habilita o buzzer ativo LOW da CASA; regras da BOMBA e protocolo não foram alterados.
+
+## Atualização 0.5.2 — reconhecimento de falhas e manual
+
+Passar a chave de ON para OFF para a bomba, cancela o pedido manual e limpa falhas memorizadas de sensor, tempo e comunicação já restabelecida. Falha de atuador continua bloqueada; perda de comunicação ainda ativa continua indicada. A limpeza acontece quando a BOMBA recebe o novo comando. Permanecer em OFF não limpa falhas repetidamente.
+
+No manual, um novo clique pode ligar novamente sem esperar 60 s; o segundo cancela. O automático mantém intervalo mínimo de 60 s. Botão e chave continuam filtrados em 50 ms, e há latência do rádio. Regravar somente a **BOMBA**, no mesmo ambiente utilizado antes; CASA e CAIXA são compatíveis.
 
 ## Atualização 0.5.1 — limite automático
 
@@ -36,7 +42,7 @@ Módulo com VCC=3V3, GND=GND e I/O=GPIO3. LOW apita, HIGH silencia; sem PWM. Um 
 
 No automático, a boia solicita enchimento e encerra ao indicar cheio. Exige informações recentes da CASA e CAIXA. O atraso adicional está em **zero**. O FS300A detecta água em seu ramal; não mede litros totais da caixa.
 
-Com automático desativado, um clique solicita manual de emergência e outro cancela, inclusive pedido pendente. Manual pode operar sem boia, fluxo ou resposta da CAIXA; mantém autorização da CASA, limite de **10 minutos**, intervalo mínimo de **60 segundos** entre partidas e proteção local quando instalada. Há uma divergência conhecida para reinício da CAIXA no manual: [P02](docs/PENDENCIAS.md).
+Com automático desativado, um clique solicita manual de emergência e outro cancela, inclusive pedido pendente. Manual pode operar sem boia, fluxo ou resposta da CAIXA; mantém autorização da CASA, limite de **10 minutos**, proteção local quando instalada. Não há espera mínima entre partidas no manual; a filtragem do botão permanece em 50 ms. Há uma divergência conhecida para reinício da CAIXA no manual: [P02](docs/PENDENCIAS.md).
 
 Trocar a chave cancela manual. Reiniciar CASA/BOMBA não recupera a sessão anterior. Automático exige observar OFF antes de ON e reconhecer a BOMBA. Retransmissões não devem renovar a duração da sessão.
 

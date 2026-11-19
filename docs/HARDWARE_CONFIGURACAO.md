@@ -35,7 +35,7 @@ Se ESP usa USB do PC e relé usa fonte externa, não unir os positivos de 5 V; u
 | MANUAL_MAX_MS | 600.000 ms | Simulado; teste físico completo de 10 min pendente |
 | AUTO_MAX_MS | 14.400.000 ms = 4 h | Solicitado pelo usuário; teste hidráulico pendente |
 | EXTRA_FILL_MS | 0 | Sem atraso adicional |
-| MIN_OFF_MS / FEEDBACK_MS | 60.000 / 1.500 ms | Intervalo demonstrativo / retorno opcional |
+| MIN_OFF_MS / FEEDBACK_MS | 60.000 / 1.500 ms | Intervalo somente no automático / retorno opcional |
 | OUTPUT_ENABLED / COMMISSIONING_VALIDATED | false / false | Produção desabilitada |
 | RELAY_BENCH_ENABLED | Condicional à compilação | true somente em `bomba_bancada` |
 | SPEAKER_ENABLED / SPEAKER_ACTIVE_LOW | true na CASA / true | Buzzer ativo: LOW liga e HIGH desliga |

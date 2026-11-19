@@ -89,8 +89,8 @@ int main(){
    // Mesmo comando nao revive manualWanted depois de consumido.
    housePeer.request(55,60300);f.challenge=55;f.seq=4;receivePump(f,60400);
    assert(!policy.running&&!policy.manualWanted);
-   // Novo comando so parte depois do intervalo minimo.
-   f.kind=Event;f.seq=5;f.command=3;receivePump(f,60500);assert(!policy.running);
+   // Novo comando manual parte sem intervalo minimo entre partidas.
+   f.kind=Event;f.seq=5;f.command=3;receivePump(f,60500);assert(policy.running&&policy.startedAt==60500);
    policy.house(false,true,120300);policy.tick(120300);assert(policy.running);
    f.seq=6;f.command=4;f.flags=0;receivePump(f,120400);assert(!policy.running);
    f.seq=5;f.command=3;f.flags=Manual;receivePump(f,120500);assert(!policy.running);
@@ -100,6 +100,34 @@ int main(){
    housePeer.request(66,181001);f.kind=Reply;f.boot=99;f.seq=1;f.challenge=66;
    f.command=1;f.flags=0;receivePump(f,181010);assert(!policy.running);
    fakeNow=181011;pumpLoop(fakeNow);assert(fakePins[cfg::RELAY]==HIGH);
+   // Comando ON->OFF real reconhece falha e manda rele para HIGH.
+   policy=PumpPolicy{};housePeer=Peer{};commandKnown=false;previousAuto=false;
+   policy.tank(false,false,true,182000);
+   housePeer.request(88,182000);
+   f=Frame{};f.src=House;f.dst=Pump;f.kind=Reply;f.boot=101;f.pumpBoot=bootId;
+   f.challenge=88;f.seq=1;f.command=1;f.flags=Auto;
+   receivePump(f,182010);assert(policy.autoEnabled&&!policy.running);
+   policy.trip(Sensor,182020);
+   f.kind=Event;f.seq=2;f.command=2;f.flags=0;
+   receivePump(f,182030);
+   assert(policy.faults==None&&!policy.locked&&!policy.running&&!policy.manualWanted);
+   assert(reportedFaults(182030)==None&&commandAck==2);
+   pumpLoop(182031);assert(fakePins[cfg::RELAY]==HIGH);
+   // Mesmo baixando a boia em OFF, nao parte.
+   policy.tank(true,true,true,182040);policy.tick(182040);assert(!policy.running);
+   // Comando ON antigo nao pode desfazer OFF; heartbeat OFF nao limpa falha nova.
+   f.seq=3;f.command=1;f.flags=Auto;receivePump(f,182050);assert(!policy.autoEnabled&&!policy.running);
+   policy.trip(Sensor,182060);
+   f.seq=4;f.command=2;f.flags=0;receivePump(f,182070);assert(policy.faults==Sensor&&policy.locked);
+   f.seq=5;f.command=3;f.flags=Auto;receivePump(f,182080);assert(policy.running&&policy.faults==None);
+   f.seq=6;f.command=4;f.flags=0;receivePump(f,182090);
+   pumpLoop(182091);assert(!policy.running&&fakePins[cfg::RELAY]==HIGH);
+   // Protecao do atuador continua bloqueada mesmo com novo ciclo de chave.
+   f.seq=7;f.command=5;f.flags=Auto;receivePump(f,182100);
+   policy.trip(Actuator|Sensor,182110);
+   f.seq=8;f.command=6;f.flags=0;receivePump(f,182120);
+   assert(policy.faults==Actuator&&policy.locked&&!policy.running);
+
  }else if constexpr(ROLE==House){
    switchInput.stable=false;offObserved=true;
    f.kind=Poll;f.src=Pump;f.boot=f.pumpBoot=22;f.seq=2;f.challenge=77;

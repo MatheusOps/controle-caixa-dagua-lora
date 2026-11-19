@@ -26,3 +26,11 @@ Reconstruído da conversa e do ZIP. Não contém fontes de cada revisão antiga 
 - Configuração e valor padrão da política alinhados; regressão com tempo simulado cobre limite anterior, 4 h menos 1 ms, desligamento e bloqueio em 4 h.
 - Para aplicar, regravar BOMBA no mesmo ambiente já usado. CASA/CAIXA permanecem compatíveis; habilitação da saída física preservada.
 - Testes nativos aprovados; compilação ESP32 e ensaio físico de quatro horas ainda pendentes.
+
+## 0.5.2 — 18/11/2026
+
+- ON→OFF reconhece falhas memorizadas de sensor/tempo e comunicação restabelecida, cancela manual e mantém a bomba parada. Falha de atuador/proteção local permanece bloqueada; indisponibilidade atual de comunicação continua indicada.
+- Reconhecimento exige novo comando ON→OFF: heartbeat OFF e comandos antigos não limpam falhas.
+- Removida espera de 60 s entre partidas no manual, por solicitação do usuário. Automático mantém 60 s, botão/chave mantêm debounce de 50 ms, manual mantém 10 min e automático 4 h.
+- Testes nativos: 99 verificações de política/protocolo e quatro integrações aprovadas. Inclui parada/limpeza, não partida por boia em OFF, replay, heartbeat, proteção do atuador e nova partida manual sem espera.
+- Regravar BOMBA no mesmo ambiente anterior; CASA/CAIXA compatíveis. Compilação ESP32 e validação física destas mudanças pendentes.

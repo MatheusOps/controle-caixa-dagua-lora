@@ -1,4 +1,4 @@
-# Arquitetura, estados e protocolo — código 0.5
+# Arquitetura, estados e protocolo — código 0.5.2
 
 ## Organização
 
@@ -30,9 +30,13 @@ A BOMBA toma a decisão final. Não depende de a CASA enviar uma parada ao fim d
 
 Automático requer CASA recente, CAIXA recente, sensores prontos, demanda, ausência de bloqueio e intervalo mínimo. Falta de fluxo inicial tem prazo próprio; perda posterior tem confirmação temporizada. Cheio encerra imediatamente com `EXTRA_FILL_MS=0`. Se habilitado no futuro, o prazo extra começa uma vez e não reinicia por oscilações.
 
-Manual requer CASA recente, pedido explícito novo, proteção local válida, ausência de falha de atuador e intervalo mínimo. Não exige fluxo ou CAIXA recente. Limite de 600 s é contado desde a partida, não desde o clique pendente. `clearForManual` permite contornar falhas de sensor/comunicação/tempo, preservando-as como indicação; falha de atuador continua impeditiva. Reinício reconhecido da CAIXA é uma exceção na implementação: [P02](PENDENCIAS.md).
+Manual requer CASA recente, pedido explícito novo, proteção local válida, ausência de falha de atuador. Não há intervalo mínimo entre partidas manuais; o automático conserva 60 s. Não exige fluxo ou CAIXA recente. Limite de 600 s é contado desde a partida, não desde o clique pendente. `clearForManual` permite contornar falhas de sensor/comunicação/tempo, preservando-as como indicação; falha de atuador continua impeditiva. Reinício reconhecido da CAIXA é uma exceção na implementação: [P02](PENDENCIAS.md).
 
 Rearme automático: ação deliberada OFF→ON, com condições válidas. Falha de atuador não é liberada por esse ciclo; requer correção e reinício da BOMBA. Retorno de comunicação não deve recuperar manual antigo.
+
+### Reconhecimento de falhas em OFF
+
+Desde 0.5.2, novo comando válido ON→OFF chama `clearForOff`: mantém bomba parada, cancela manual e limpa Sensor/TimeLimit e Communication histórica quando CASA está válida. Actuator permanece bloqueado, e uma proteção local inválida continua causando falha. Rádio indisponível volta a acusar Communication; a CASA também mantém seu aviso enquanto não recebe a BOMBA. Heartbeat, comando antigo, mudança da boia ou permanência em OFF não fazem reconhecimento automático. OFF→ON permite nova tentativa, respeitando os requisitos do automático.
 
 ## Máscara de falhas e LEDs
 

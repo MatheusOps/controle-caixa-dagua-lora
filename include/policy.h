@@ -40,7 +40,18 @@ struct PumpPolicy {
     if(renew) { tankSeen=true; tankAt=now; }
     demand=needsWater; flow=hasFlow; sensorsReady=ready;
   }
-  // Rearme deliberado: ciclo OFF->ON para automatico; novo clique para manual.
+  // ON->OFF reconhece falhas operacionais; nao libera protecao do atuador.
+  bool clearForOff(uint32_t now) {
+    if(autoEnabled||manualWanted)return false;
+    stop(now);
+    faults&=uint16_t(~(Communication|Sensor|TimeLimit));
+    if(!houseFresh(now))faults|=Communication;
+    if(!localOK)faults|=Actuator;
+    locked=faults!=None;
+    state=locked?State::Locked:State::Stopped;
+    return !locked;
+  }
+  // Rearme deliberado: ON->OFF limpa falhas; OFF->ON autoriza automatico.
   bool clearForAuto(uint32_t now) {
     if(running||!localOK||!houseFresh(now)||!tankFresh(now)||!sensorsReady||(faults&Actuator))return false;
     faults=0; locked=false; return true;
@@ -67,7 +78,6 @@ struct PumpPolicy {
       if(running&&state!=State::Manual)stop(now);
       if(!running) {
         if(!limits.manualMax)return;
-        if(hasStarted&&!elapsed(now,stoppedAt,limits.minOff))return;
         start(now,true);
       }
       if(elapsed(now,startedAt,limits.manualMax))trip(TimeLimit,now);

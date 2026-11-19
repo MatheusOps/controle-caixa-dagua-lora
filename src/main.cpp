@@ -135,6 +135,7 @@ void receivePump(const Frame&f,uint32_t now){
   policy.house(enabled,newCommand?manual:policy.manualWanted,now,renew);
   if(newCommand){
     commandSeen=f.command;commandKnown=true;
+    if(previousAuto&&!enabled&&!manual)policy.clearForOff(now);
     if(enabled&&!previousAuto)policy.clearForAuto(now);
     if(!enabled&&manual)policy.clearForManual(now);
     previousAuto=enabled;commandAck=f.command;

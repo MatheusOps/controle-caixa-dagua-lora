@@ -2,7 +2,7 @@
 #include <stdint.h>
 
 namespace cfg {
-constexpr const char* VERSION="0.5.1";
+constexpr const char* VERSION="0.5.2";
 // Modulo ativo confirmado pelo usuario: VCC=3V3, GND=GND, I/O=GPIO3.
 // LOW apita e HIGH silencia. Som habilitado somente no firmware CASA.
 #if defined(NODE_ROLE) && NODE_ROLE == 1

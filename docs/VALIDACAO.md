@@ -92,3 +92,11 @@ Boia e FS300A reais responderam no monitor da CAIXA: boia alterna demanda e chei
 Testes nativos da 0.5: 57 verificações de política/protocolo e integração dos três papéis mais BOMBA de bancada passaram. Regressões específicas confirmam nível HIGH antes de OUTPUT, LOW durante alarme, HIGH ao silenciar, ausência de chamadas PWM/tone, silêncio estável, desabilitação e ausência de acesso ao áudio nos outros papéis. Saída capturada em `docs/evidencias/testes-nativos-2026-11-18.txt`. A seção de compilação anterior é histórica; resultado da tentativa atual está no registro da revisão.
 
 Tentativa de compilação da CASA 0.5: PlatformIO Core 6.2.0 instalado em ambiente isolado. `pio run -e casa` ficou na instalação de `espressif32@6.9.0`, sem concluir a obtenção da plataforma; tentativa interrompida (exit 130). Não houve resultado de compilação cruzada nem binário ESP validado nesta revisão. O upload no PlatformIO do usuário compila a partir dos fontes.
+
+## Atualização 0.5.2 — 18/11/2026
+
+Usuário confirmou que o buzzer passou a funcionar após mudar VCC de 5 V para 3,3 V. Sequência integrada completa ainda precisa de ensaio. Relatou também partida ao baixar a boia com chave considerada OFF: posição elétrica, logs e atuação física ainda não esclarecidos; não considerar esse problema resolvido apenas pela nova revisão.
+
+`bash tests/run.sh`: aprovado (99 verificações de política/protocolo; CASA, CAIXA, BOMBA e BOMBA bancada). Casos novos verificam reconhecimento ON→OFF, falhas Sensor/TimeLimit/Communication histórica, preservação de Actuator/comunicação atual, rejeição de comando antigo e heartbeat como rearme, bomba parada com demanda em OFF, manual sem espera entre partidas e intervalo automático preservado. Limites de 4 h automático e 10 min manual continuam cobertos em tempo simulado.
+
+Não realizado: compilação ESP32 da 0.5.2, gravação e testes físicos das mudanças. P01 precisa de confirmação física; P02 segue aberta.
