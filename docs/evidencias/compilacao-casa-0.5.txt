@@ -1,0 +1,8 @@
+Tentativa de compilação cruzada CASA 0.5, 18/11/2026
+PlatformIO Core 6.2.0 em ambiente isolado
+Comando: pio run -e casa
+Resultado: interrompido com exit 130 na instalação de espressif32@6.9.0.
+Não concluído; não significa erro de compilação do firmware.
+Última saída:
+Processing casa (platform: espressif32@6.9.0; board: esp32-c3-devkitm-1; framework: arduino)
+Platform Manager: Installing espressif32 @ 6.9.0

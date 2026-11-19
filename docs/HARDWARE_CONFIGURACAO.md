@@ -12,7 +12,7 @@
 | Chave fixa e botão NA | 1 cada | Contatos ao GND da CASA |
 | LEDs indicadores | 2 | Mesma cor; resistores próprios de 470 Ω a 1 kΩ |
 | Fontes locais | A definir | 5 V; validar capacidade, isolamento e quedas |
-| Alto-falante | 1 existente | 17,4 Ω medidos; fora da montagem atual |
+| Buzzer | 1 módulo | Três pinos VCC/I/O/GND, ativo LOW confirmado em 3,3 V; antigo alto-falante de 17,4 Ω excluído |
 | Contator e proteções | A definir/confirmar | Dados do motor e bobina ainda pendentes |
 
 Não deduzir pinagem de transistor J3Y nem cores de boia/sensor sem conferir o exemplar. Ligações detalhadas: [LIGACOES.md](LIGACOES.md) e [MONTAGEM_INTEGRADA.md](MONTAGEM_INTEGRADA.md).
@@ -23,7 +23,7 @@ Jumper JD-VCC/VCC retirado. JD-VCC=5 V; VCC=3,3 V; GND comum; IN1=GPIO0 da BOMBA
 
 Se ESP usa USB do PC e relé usa fonte externa, não unir os positivos de 5 V; unir GND conforme circuito. Se usa fonte única de 5 V, evitar retorno para USB. Uma confirmação de clique não valida brownout, temperatura, ruído, corrente da fonte ou comando do contator.
 
-## Parâmetros reais do ZIP 0.4
+## Parâmetros atuais 0.5
 
 | Parâmetro | Valor | Situação |
 |---|---:|---|
@@ -38,7 +38,7 @@ Se ESP usa USB do PC e relé usa fonte externa, não unir os positivos de 5 V; u
 | MIN_OFF_MS / FEEDBACK_MS | 60.000 / 1.500 ms | Intervalo demonstrativo / retorno opcional |
 | OUTPUT_ENABLED / COMMISSIONING_VALIDATED | false / false | Produção desabilitada |
 | RELAY_BENCH_ENABLED | Condicional à compilação | true somente em `bomba_bancada` |
-| SPEAKER_ENABLED | false | Áudio adiado |
+| SPEAKER_ENABLED / SPEAKER_ACTIVE_LOW | true na CASA / true | Buzzer ativo: LOW liga e HIGH desliga |
 | CONTACTOR_FEEDBACK / LOCAL_OK | -1 / -1 | Entradas não configuradas |
 | FLOAT_DEMAND_LOW | true | GPIO0 fechado ao GND solicita água; conferir montagem da boia |
 | KEY | 32 bytes zero | Pública, apenas bancada |

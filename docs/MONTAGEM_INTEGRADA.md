@@ -1,8 +1,10 @@
+> Atualização 18/11/2026: leitura de boia/FS300A já confirmada; não repetir a montagem antiga com transistor para o sensor se o adaptador resistivo já validado está instalado. Ver [registro atual](BUZZER_CASA.md).
+
 > O acionamento manual do relé foi confirmado posteriormente pelo usuário. Sensores integrados, LEDs externos e motor continuam sem aprovação registrada; ver [VALIDACAO.md](VALIDACAO.md).
 
-# Montagem integrada de bancada — 0.4
+# Montagem integrada de bancada — 0.5
 
-Montar com fontes desligadas. Motor, contator e rede elétrica não entram nesta bancada. Alto-falante continua desconectado e desabilitado. Manter os três rádios e antenas como já validados.
+Montar com fontes desligadas. Motor, contator e rede elétrica não entram nesta bancada. Alto-falante antigo excluído; buzzer novo ativo LOW em 3,3 V, GPIO3, habilitado na CASA 0.5. Manter os três rádios e antenas como já validados.
 
 ## BOMBA — relé de dois canais fotografado
 
@@ -38,7 +40,7 @@ O monitor deve mostrar `RELE_BANCADA=HABILITADO`. A saída ativa em LOW; no boot
 | LED 1 | GPIO20 → resistor 470 Ω a 1 kΩ → ânodo LED; cátodo → GND |
 | LED 2 | GPIO21 → resistor 470 Ω a 1 kΩ → ânodo LED; cátodo → GND |
 
-Depois de reconhecer a bomba, passar a chave por OFF e ON para habilitar automático. LED 1 aceso indica comando recente, não prova motor girando. LED 2 mantém os códigos de falha. Deixar o som desligado.
+Depois de reconhecer a bomba, passar a chave por OFF e ON para habilitar automático. LED 1 aceso indica comando recente, não prova motor girando. LED 2 mantém os códigos de falha. Som ativo na CASA 0.5; ver BUZZER_CASA.md.
 
 ## CAIXA — boia
 

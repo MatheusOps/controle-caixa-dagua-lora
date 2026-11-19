@@ -1,3 +1,5 @@
+> Para atualizar o buzzer, [regrave apenas CASA com a versão 0.5](BUZZER_CASA.md). CAIXA/BOMBA não precisam de nova gravação.
+
 # Instalação, gravação e diagnóstico
 
 ## Ferramentas
@@ -49,7 +51,7 @@ Troque porta conforme a placa. Inicialização informa ID, rádio, saída físic
 
 `radio=OK` só prova inicialização local. Na BOMBA, `casa=1 caixa=1` demonstra respostas recentes; ao desligar um nó, 1 persiste até vencer a última validade de 75 s. Logs aparecem a cada 5 s.
 
-## Operação da CASA 0.4
+## Operação da CASA 0.5
 
 Chave GPIO1–GND, botão GPIO0–GND. Com chave aberta e BOMBA reconhecida, clique solicita manual; outro cancela. Aguarde intervalo mínimo desde a última parada. Para automático, passe por aberto e depois fechado após comunicação; chave já fechada no boot não habilita sozinha.
 
@@ -66,6 +68,6 @@ Se aparecer `manual=1 bomba=0`, pode haver partida pendente pelo intervalo de 60
 | `comando=1`, relé sem clique | Ambiente `bomba_bancada`, confirmação no boot, 5 V JD-VCC, 3,3 V VCC, IN1 e GND |
 | IN1 sempre 3,3 V | Verificar ambiente gravado e fio até GPIO0 da BOMBA |
 | Reinício / USB perde conexão | Medir fonte, cabos e consumo; reconexão serial sozinha não prova travamento |
-| Erro de LEDC | Conferir versão e `SPEAKER_ENABLED=false`; não conectar alto-falante ao GPIO |
+| Erro de LEDC | Na 0.5 o buzzer usa saída digital, sem LEDC; não conectar alto-falante antigo ao GPIO |
 
 Não alterar polaridade ou aplicar 5 V no GPIO por tentativa. Testes existentes são de bancada com bornes do relé vazios.

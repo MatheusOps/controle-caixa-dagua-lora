@@ -25,3 +25,7 @@ O usuário escolheu manter uma boia simples, sem comprar sensores de múltiplos 
 Após gravar `bomba_bancada`, usuário confirmou o relé (“agora sim, 100%”). Depois relatou dificuldade no primeiro clique manual após ligar/desligar automático. Última orientação: observar `manual=1 bomba=0` durante espera e não clicar de novo, pois cancela. Não há conclusão posterior.
 
 Portas históricas: CASA COM6, CAIXA COM7, BOMBA COM3; podem mudar. Anexos fotográficos e versões antigas citados na conversa não foram incluídos automaticamente. Não foram inventados esquema de potência, laudos ou medições.
+
+## Continuidade — 18/11/2026
+
+Boia e FS300A responderam no monitor (teste por sopro); retorno da boia confirmado. Adaptador com 1 kΩ de +5 V ao amarelo, divisor 5 kΩ/10 kΩ e sinal medido em 3,17 V. Usuário comprou módulo buzzer de três pinos, confirmou som com I/O no GND em alimentação 3,3 V e informou tudo conectado. Firmware 0.5 habilita o buzzer ativo LOW na CASA. Isso substitui a decisão antiga de adiar o som; o alto-falante de 17,4 Ω permanece excluído. Integração com o firmware 0.5 ainda aguarda confirmação física.

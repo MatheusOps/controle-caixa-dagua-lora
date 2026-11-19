@@ -1,4 +1,6 @@
-# Painel da CASA — versão 0.4
+> Atualização 0.5: regrave somente CASA para o buzzer. [Instruções e teste](BUZZER_CASA.md). A inversão da chave/botão continua igual à 0.4.
+
+# Painel da CASA — versão 0.5
 
 Montar com alimentação desligada. Não mudar o rádio já validado. GPIO é o número impresso no pino da placa, não sua posição física.
 
@@ -8,7 +10,7 @@ Montar com alimentação desligada. Não mudar o rádio já validado. GPIO é o 
 | Botão momentâneo normalmente aberto | Entre GPIO0 e GND |
 | LED 1 (comando da bomba) | GPIO20 → resistor 470 Ω a 1 kΩ → ânodo LED; cátodo → GND |
 | LED 2 (falhas) | GPIO21 → resistor 470 Ω a 1 kΩ → ânodo LED; cátodo → GND |
-| Alto-falante/buzzer | Não conectar; som desabilitado |
+| Buzzer ativo LOW com driver | VCC → 3V3; GND → GND; I/O → GPIO3 |
 
 Cada LED usa seu próprio resistor. Em LED novo com pernas intactas, a longa costuma ser ânodo; a curta/lado achatado costuma ser cátodo. Confirmar se os terminais já foram cortados. Duas cores iguais não são problema: identificar pela posição.
 
@@ -50,4 +52,4 @@ BOMBA (porta anterior COM3), somente relé com todos os bornes vazios:
 
 `pio run -e bomba_bancada -t upload --upload-port COM3`
 
-Se as portas mudarem, atualizar os comandos após pio device list. Para quem já gravou a versão 0.3, somente a CASA precisa ser regravada. BOMBA e CAIXA mantêm as mesmas funções e protocolo. Na inicialização da CASA atualizada deve aparecer firmware=0.4 manualMaxSeg=600 som=DESABILITADO. BOMBA de bancada imprime adicionalmente RELE_BANCADA=HABILITADO. Nunca ligar contator/motor no ambiente de bancada.
+Se as portas mudarem, atualizar os comandos após pio device list. Para quem já gravou a versão 0.3, somente a CASA precisa ser regravada. BOMBA e CAIXA mantêm as mesmas funções e protocolo. Na inicialização da CASA atualizada deve aparecer firmware=0.5 manualMaxSeg=600 som=ATIVO. BOMBA de bancada imprime adicionalmente RELE_BANCADA=HABILITADO. Nunca ligar contator/motor no ambiente de bancada.

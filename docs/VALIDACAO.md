@@ -1,3 +1,5 @@
+> Atualização 18/11/2026: ver seção final 0.5. As seções iniciais registram a revisão de 02/11; boia, sensor e buzzer ganharam novos ensaios relatados, sem validação hidráulica.
+
 # Validação e matriz de evidências
 
 **Consolidado em 02/11/2026.** Separa o que foi executado nesta revisão, relatos do usuário e itens ainda não comprovados. Este documento substitui o status desatualizado da entrega inicial; [VALIDACAO_ORIGINAL.md](historico/VALIDACAO_ORIGINAL.md) permanece como registro histórico.
@@ -51,8 +53,8 @@ O teste de firmware inclui o código real com substitutos de Arduino, rádio e m
 |---|---|---|
 | Corte de 10 min após atualização | Simulação e configuração 600000; sem ciclo físico completo registrado | Ensaio integrado cronometrado |
 | LEDs externos e códigos | Usuário disse que ainda não os havia ligado; não há confirmação posterior | Montar com resistores e testar indicações |
-| Boia real em posições de demanda/cheio | Modelo conhecido, sem teste integrado registrado | Continuidade e ensaio de entrada |
-| FS300A real e adaptação elétrica | Circuitos propostos, sem leituras reais registradas | Medir níveis, pulsos e ramal |
+| Boia real em posições de demanda/cheio | Leitura 0/1 confirmada pelo usuário em 18/11 | Validar instalação hidráulica e estabilidade |
+| FS300A real e adaptação elétrica | 0/3,17 V e pulsos com sopro confirmados em 18/11 | Medir funcionamento com água no ramal |
 | Automático completo com água | Roteiro proposto, sem resultado registrado | Demanda→fluxo→cheio e falhas |
 | Falta de fluxo inicial / perda posterior em hardware | Cobertura nativa parcial e roteiro | Ensaiar sem motor inicialmente e depois comissionar |
 | Perda de comunicação durante bombeamento | Ensaios de repouso confirmados; não demonstram parada em carga | Interromper cada nó durante operação supervisionada |
@@ -63,7 +65,7 @@ O teste de firmware inclui o código real com substitutos de Arduino, rádio e m
 | Contator, retorno e proteções | Entradas em -1; potência não validada | Identificar, dimensionar e comissionar |
 | Motor e hidráulica | Sem ensaio aprovado | Validar quadro, seco, vazão e tempos |
 | Enchimento adicional | Configuração zero; reserva não medida | Manter zero até medir |
-| Som final | Desabilitado | Retomar somente se necessário, com driver adequado |
+| Som final | Módulo ativo LOW testado diretamente; firmware 0.5 habilita | Confirmar alarme via firmware atualizado |
 
 ## Compilação para ESP32-C3
 
@@ -80,3 +82,13 @@ Esses números são históricos, não resultados medidos nesta revisão. Platfor
 ## Estado de liberação
 
 Bancada parcialmente validada; **produção não liberada**. Ver [PENDENCIAS.md](PENDENCIAS.md). O roteiro [TESTES.md](TESTES.md) descreve testes a executar e não deve ser lido como lista de testes aprovados. Uma aprovação antiga não cobre automaticamente nova montagem, novo firmware ou motor conectado.
+
+## Atualização 0.5 — 18/11/2026
+
+Buzzer da CASA agora é módulo ativo LOW, alimentado em 3,3 V; saída digital em GPIO3, sem LEDC/PWM. Usuário confirmou som no teste direto I/O→GND. **Alarme executado pelo firmware 0.5 ainda não foi confirmado fisicamente.**
+
+Boia e FS300A reais responderam no monitor da CAIXA: boia alterna demanda e cheio por relato; sensor apresentou pulsos ao soprar, `fluxo=1`, e zerou após parar. Adaptador resistivo medido em 0/3,17 V. Isso atualiza as linhas antigas sobre entradas totalmente não testadas: leitura elétrica de bancada aprovada por relato; ensaio hidráulico/automático integrado permanece pendente.
+
+Testes nativos da 0.5: 57 verificações de política/protocolo e integração dos três papéis mais BOMBA de bancada passaram. Regressões específicas confirmam nível HIGH antes de OUTPUT, LOW durante alarme, HIGH ao silenciar, ausência de chamadas PWM/tone, silêncio estável, desabilitação e ausência de acesso ao áudio nos outros papéis. Saída capturada em `docs/evidencias/testes-nativos-2026-11-18.txt`. A seção de compilação anterior é histórica; resultado da tentativa atual está no registro da revisão.
+
+Tentativa de compilação da CASA 0.5: PlatformIO Core 6.2.0 instalado em ambiente isolado. `pio run -e casa` ficou na instalação de `espressif32@6.9.0`, sem concluir a obtenção da plataforma; tentativa interrompida (exit 130). Não houve resultado de compilação cruzada nem binário ESP validado nesta revisão. O upload no PlatformIO do usuário compila a partir dos fontes.

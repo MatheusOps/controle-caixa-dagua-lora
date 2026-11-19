@@ -1,8 +1,12 @@
 # Controle de caixa d’água com ESP32-C3 e LoRa
 
-Três ESP32-C3 (**CASA**, **CAIXA** e **BOMBA**) comunicam-se por LoRa para monitorar e comandar o enchimento de uma caixa d’água. Firmware **0.4**, importado do ZIP original; documentação consolidada em **02/11/2026**.
+Três ESP32-C3 (**CASA**, **CAIXA** e **BOMBA**) comunicam-se por LoRa para monitorar e comandar o enchimento de uma caixa d’água. Firmware **0.5**, baseado no ZIP 0.4; atualização de áudio em **18/11/2026**. Regrave somente CASA; protocolo e controle da bomba permanecem compatíveis.
 
-**Situação: protótipo de bancada.** Comunicação e comando manual do relé foram confirmados no histórico do usuário. Hidráulica, contator, proteções e motor ainda não têm validação registrada. O firmware foi preservado nesta organização para GitHub.
+**Situação: protótipo de bancada.** Comunicação e comando manual do relé foram confirmados no histórico do usuário. Hidráulica, contator, proteções e motor ainda não têm validação registrada. A revisão 0.5 habilita o buzzer ativo LOW da CASA; regras da BOMBA e protocolo não foram alterados.
+
+## Atualização 0.5 — buzzer da CASA
+
+Módulo com VCC=3V3, GND=GND e I/O=GPIO3. LOW apita, HIGH silencia; sem PWM. Um bipe de 150 ms a cada 10 s em falha não silenciada; em AUTO, clique silencia. [Guia e gravação](docs/BUZZER_CASA.md). Boia e leitura elétrica do FS300A passaram no teste de bancada relatado em 18/11/2026; hidráulica ainda pendente.
 
 ## Navegação
 
@@ -22,7 +26,7 @@ Três ESP32-C3 (**CASA**, **CAIXA** e **BOMBA**) comunicam-se por LoRa para moni
 
 | Nó | ID | Componentes | Responsabilidade |
 |---|---:|---|---|
-| CASA | 1 | Chave, botão, dois LEDs; som desabilitado | Solicitar modo e acompanhar comando/falhas |
+| CASA | 1 | Chave, botão, dois LEDs e buzzer ativo LOW | Solicitar modo e acompanhar comando/falhas |
 | CAIXA | 2 | Boia e FS300A no ramal | Informar demanda e presença de fluxo |
 | BOMBA | 3 | Relé; retornos opcionais não configurados | Decidir localmente, contar prazos e interromper comando |
 
@@ -34,14 +38,14 @@ Trocar a chave cancela manual. Reiniciar CASA/BOMBA não recupera a sessão ante
 
 ## Pinagem atual
 
-Números são GPIOs, não posições físicas. **Na CASA 0.4: chave=GPIO1 e botão=GPIO0.**
+Números são GPIOs, não posições físicas. **Na CASA 0.5: chave=GPIO1 e botão=GPIO0.**
 
 | Nó | Função | GPIO |
 |---|---|---:|
 | CASA | Chave automática | 1 |
 | CASA | Botão manual | 0 |
 | CASA | LED de comando / LED de falhas | 20 / 21 |
-| CASA | Som reservado, desabilitado | 3 |
+| CASA | I/O do buzzer ativo LOW | 3 |
 | CAIXA | Boia / fluxo adaptado para 3,3 V | 0 / 1 |
 | BOMBA | IN1 do relé | 0 |
 
@@ -75,12 +79,12 @@ Portas são referências históricas: confira com `pio device list`. Upload gen�
 
 - **Reexecutado em 02/11/2026:** 57 verificações de política/protocolo e simulações CASA, CAIXA, BOMBA e BOMBA de bancada; sanitizadores de memória/comportamento; todos passaram. [Saída capturada](docs/evidencias/testes-nativos-2026-11-02.txt).
 - **Confirmado pelo usuário no histórico:** comunicação, desconexão/reconexão da CASA e CAIXA em repouso, chave, comando manual, corte pelo limite antigo de 60 s e acionamento do relé após gravar `bomba_bancada`.
-- **Pendente:** corte físico de 10 min, LEDs externos, sensores integrados, alcance definitivo, hidráulica, proteções e motor.
+- **Pendente:** corte físico de 10 min, LEDs externos, áudio via firmware, automático integrado, alcance definitivo, hidráulica, proteções e motor.
 - **Problema aberto:** primeiro clique manual após alternar automático. Não foi corrigido nesta importação.
 
 ## Limites
 
-`OUTPUT_ENABLED=false`, `COMMISSIONING_VALIDATED=false`, `SPEAKER_ENABLED=false`; retorno do contator e entrada local de proteção em `-1`. Tempos hidráulicos são demonstrativos. Sem retorno físico, telemetria e LED indicam comando, não motor girando. Não há contador de partidas/hora, medição de volume total nem detecção de todos os defeitos de boia.
+`OUTPUT_ENABLED=false`, `COMMISSIONING_VALIDATED=false`, `SPEAKER_ENABLED=true` somente na CASA; retorno do contator e entrada local de proteção em `-1`. Tempos hidráulicos são demonstrativos. Sem retorno físico, telemetria e LED indicam comando, não motor girando. Não há contador de partidas/hora, medição de volume total nem detecção de todos os defeitos de boia.
 
 Chave HMAC original: zeros, pública/de bancada. O gerador altera `config.h`, que é rastreado: não publicar chave privada. Ver [SECURITY.md](SECURITY.md).
 
@@ -88,6 +92,6 @@ Chave HMAC original: zeros, pública/de bancada. O gerador altera `config.h`, qu
 
 `src/`: firmware; `include/`: configuração, política e protocolo; `lib/LoRa/`: Arduino-LoRa 0.8.0 com licença MIT; `tests/`: testes nativos; `docs/`: documentação.
 
-O ZIP foi conferido contra o manifesto: 25 arquivos íntegros. Firmware, configuração, testes e biblioteca foram preservados byte a byte. Os documentos originais estão em [docs/historico](docs/historico). O manifesto da raiz descreve a entrega documentada, excluindo a si próprio.
+O ZIP foi conferido contra o manifesto: 25 arquivos íntegros. A importação inicial preservou firmware e testes; a revisão 0.5 altera configuração, driver de áudio e regressões, mantendo biblioteca, política e protocolo. Os documentos originais estão em [docs/historico](docs/historico). O manifesto da raiz descreve a entrega documentada, excluindo a si próprio.
 
 Nenhuma licença para o código autoral foi escolhida automaticamente. A MIT em `lib/LoRa` aplica-se à dependência, não ao restante do projeto.

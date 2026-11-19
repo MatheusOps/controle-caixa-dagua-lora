@@ -12,4 +12,10 @@ Reconstruído da conversa e do ZIP. Não contém fontes de cada revisão antiga 
 | 0.4 | CASA: chave=GPIO1, botão=GPIO0 | Restante da pinagem e protocolo preservados; comando e relé confirmados depois pelo usuário |
 | Documentação — 02/11/2026 | Matriz de testes, pendências, arquitetura e guias consolidados | Firmware preservado; testes nativos reexecutados |
 
-Não foi criada versão 0.5 de firmware: esta entrega documenta a 0.4.
+## 0.5 — 18/11/2026
+
+- Buzzer ativo LOW habilitado somente na CASA, I/O no GPIO3, VCC em 3V3.
+- Driver digital LOW/HIGH, sem LEDC ou tone; nível silencioso carregado antes de configurar OUTPUT, no começo de setup.
+- Regressões de inicialização, transições, silêncio, pulso de alarme, desabilitação e isolamento entre papéis.
+- Mantidos pinos de chave/LEDs/rádio, protocolo, políticas e limites. Regravar somente CASA.
+- Registrado teste físico relatado da boia/FS300A e teste direto do buzzer. Integração do buzzer com firmware ainda precisa ser confirmada.

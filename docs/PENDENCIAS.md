@@ -1,6 +1,6 @@
 # Pendências e próximos passos
 
-Atualização: 02/11/2026. Nenhuma correção de firmware aplicada nesta importação. Não repetir testes já aprovados sem mudança relevante; usar ensaio integrado para fechar o que falta.
+Atualização: 18/11/2026. Revisão 0.5 altera apenas áudio da CASA e suas regressões; P01/P02 não foram corrigidas. Não repetir testes já aprovados sem mudança relevante; usar ensaio integrado para fechar o que falta.
 
 ## Problemas e divergências abertas
 
@@ -36,8 +36,8 @@ Fila tem um único quadro pendente. Ensaiar eventos simultâneos, confirmação,
 - [ ] Resolver P01 e P02 com regressões e teste integrado.
 - [ ] Confirmar em hardware o corte de 600 s, sem renovação por heartbeat.
 - [ ] Montar e confirmar LEDs externos, duas piscadas, estado conhecido/desconhecido e códigos combinados.
-- [ ] Identificar contatos reais da boia e testar posições/estabilidade em baixa tensão.
-- [ ] Validar eletricamente a saída do FS300A e sua interface a 3,3 V.
+- [x] Boia mudou demanda no monitor e usuário confirmou retorno à posição de cheio; ensaio físico de bancada relatado em 18/11/2026.
+- [x] Adaptador resistivo mediu 0/3,17 V e ESP contou pulsos com sopro em 18/11/2026. Ensaios hidráulicos, ruído e instalação definitiva permanecem pendentes.
 - [ ] Instalar sensor no ramal, medir fluxo e cessação após desligar.
 - [ ] Ensaiar AUTO completo: demanda, fluxo, cheio, ausência/perda de fluxo e rearme.
 - [ ] Cortar energia/rádio de CASA e CAIXA durante operação; reiniciar cada nó; registrar parada/retomada.
@@ -54,7 +54,8 @@ Fila tem um único quadro pendente. Ensaiar eventos simultâneos, confirmação,
 - [ ] Contador de partidas por hora, previsto no planejamento, ainda ausente.
 - [ ] Melhor diagnóstico de boia/cabo: uma entrada simples não distingue todos os defeitos.
 - [ ] Retorno de contator e entrada local isolada, se instalados, com ensaios.
-- [ ] Driver/buzzer adequado, se o som voltar ao escopo; alto-falante antigo não será ligado direto.
+- [x] Módulo buzzer novo confirmado em 3,3 V, acionamento I/O baixo.
+- [ ] Confirmar padrão de alarme e silenciamento depois de gravar CASA 0.5; alto-falante antigo não será ligado direto.
 - [ ] Registro de ensaios de duração/temperatura, ambiente externo e proteção contra surtos.
 - [ ] Definir licença do código autoral e eventual abertura pública por decisão do proprietário.
 

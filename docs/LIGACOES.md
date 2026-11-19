@@ -1,3 +1,5 @@
+> Atualização 18/11/2026: boia e FS300A responderam no monitor; adaptador resistivo efetivamente usado e buzzer estão em [BUZZER_CASA.md](BUZZER_CASA.md).
+
 > Status atualizado em 02/11/2026: montagem de baixa tensão. Ver [matriz de evidências](VALIDACAO.md); proposta elétrica não é ensaio concluído.
 
 # Ligações de baixa tensão — proposta de bancada
@@ -31,7 +33,7 @@ Prever desacoplamento próximo ao rádio (100 nF e capacitor de reserva, valor a
 | Botão momentâneo NA | Um terminal ao GPIO0, outro ao GND |
 | LED 1 | GPIO20 → resistor 470 Ω → ânodo; cátodo → GND |
 | LED 2 | GPIO21 → resistor 470 Ω → ânodo; cátodo → GND |
-| Alto-falante | GPIO3 reservado; conectar somente após identificar e projetar driver |
+| Buzzer ativo LOW (0.5) | VCC → 3V3; GND → GND; I/O → GPIO3; driver já no módulo |
 
 Firmware ativa pull-up nas entradas. Chave/botão não recebem 5 V. Para cabos longos, prever entrada protegida, filtragem e pull-up externo a 3,3 V. LEDs comuns indicadores, não sinaleiros 12/24 V. O alto-falante de bobina não é ligado diretamente ao GPIO; driver depende do tipo e impedância. Um buzzer ativo não oferece necessariamente controle da frequência com tone().
 
@@ -87,7 +89,7 @@ GPIO1 reservado ao retorno opcional do contator. `CONTACTOR_FEEDBACK=-1` por pad
 - Foto do verso da SuperMini/inscrições e capacidade do seu regulador.
 - Validar alimentação, boot/reset/brownout e acionamento firme do relé na montagem definitiva; foto e teste de bancada já foram relatados.
 - Tensão da bobina e placa do contator/bomba.
-- Som adiado: alto-falante antigo mediu 17,4 Ω, sem driver validado; não conectar diretamente ao GPIO.
+- Buzzer novo foi confirmado em 3,3 V com I/O baixo; falta confirmar o alarme com firmware 0.5. Alto-falante antigo de 17,4 Ω permanece fora do circuito.
 - Comprimentos dos cabos, fontes e distâncias/obstáculos do rádio.
 - Proteções locais já existentes e características da origem da água.
 

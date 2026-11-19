@@ -1,4 +1,4 @@
-# Arquitetura, estados e protocolo — código 0.4
+# Arquitetura, estados e protocolo — código 0.5
 
 ## Organização
 
@@ -43,7 +43,7 @@ Rearme automático: ação deliberada OFF→ON, com condições válidas. Falha 
 | 4 | Tempo máximo | 3 flashes |
 | 8 | Atuador / proteção local | 4 flashes |
 
-Valores combinam por OR: `falhas=5` representa comunicação e tempo, não código 5 de LED. Flashes duram 100 ms, separados em posições de 400 ms; códigos alternam em janelas de 7 s. LED 1 faz duas piscadas ao reconhecer habilitação automática e acende com comando recente conhecido. Som está desabilitado.
+Valores combinam por OR: `falhas=5` representa comunicação e tempo, não código 5 de LED. Flashes duram 100 ms, separados em posições de 400 ms; códigos alternam em janelas de 7 s. LED 1 faz duas piscadas ao reconhecer habilitação automática e acende com comando recente conhecido. Na CASA, buzzer ativo LOW habilitado em GPIO3: bipe de 150 ms por janela de 10 s em falha. Clique em AUTO silencia; nova máscara de falhas reativa. Usa digitalWrite, sem PWM/LEDC.
 
 ## Comunicação
 

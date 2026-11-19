@@ -2,9 +2,15 @@
 #include <stdint.h>
 
 namespace cfg {
-constexpr const char* VERSION="0.4";
-// Ativar somente depois de identificar o alto-falante e validar seu driver.
+constexpr const char* VERSION="0.5";
+// Modulo ativo confirmado pelo usuario: VCC=3V3, GND=GND, I/O=GPIO3.
+// LOW apita e HIGH silencia. Som habilitado somente no firmware CASA.
+#if defined(NODE_ROLE) && NODE_ROLE == 1
+constexpr bool SPEAKER_ENABLED=true;
+#else
 constexpr bool SPEAKER_ENABLED=false;
+#endif
+constexpr bool SPEAKER_ACTIVE_LOW=true;
 // PRIMEIRA VERSAO DE BANCADA: nao energiza o rele por padrao.
 constexpr bool OUTPUT_ENABLED = false;
 #ifdef RELAY_BENCH_TEST

@@ -9,7 +9,7 @@
 3. Medir 5 V e 3,3 V, inclusive durante transmissão.
 4. Confirmar que nenhuma entrada do ESP ultrapassa 3,3 V no circuito projetado.
 5. Identificar os contatos da boia e entrada/jumper do módulo de relé.
-6. Identificar alto-falante antes de ligar; GPIO3 pode ficar desconectado nos testes.
+6. Identificar alto-falante antes de ligar; o módulo atual é ativo LOW e usa GPIO3; o alto-falante antigo não entra na montagem.
 7. Manter `OUTPUT_ENABLED=false`. Nunca testar a primeira versão em motor conectado.
 
 ## Testes de rádio/IO

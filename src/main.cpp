@@ -188,18 +188,23 @@ uint32_t autoBlinkAt=0;bool autoBlink=false;
 bool alarmMuted=false;uint16_t alarmPrevious=0;
 bool speakerActive=false;
 bool speakerInitialized=false;
+int speakerLevel(bool enabled){
+  return (enabled==cfg::SPEAKER_ACTIVE_LOW)?LOW:HIGH;
+}
+void beginSpeaker(){
+  if constexpr(ROLE!=House)return;
+  // Carregar o nivel silencioso ANTES de habilitar a saida.
+  digitalWrite(cfg::SPEAKER,speakerLevel(false));
+  pinMode(cfg::SPEAKER,OUTPUT);
+  speakerActive=false;speakerInitialized=true;
+}
 void setSpeaker(bool enabled,bool outputAllowed=cfg::SPEAKER_ENABLED){
-  if(!outputAllowed)return;
+  if constexpr(ROLE!=House)return;
+  if(!speakerInitialized)beginSpeaker();
+  enabled=enabled&&outputAllowed;
   if(enabled==speakerActive)return;
-  // Core ESP32 2.x fixado no projeto. Inicializar uma vez antes de escrever;
-  // manter o canal anexado e silenciar por duty zero, sem tone/noTone.
-  constexpr uint8_t channel=0;
-  if(!speakerInitialized){
-    if(!enabled)return;
-    if(ledcSetup(channel,2200,10)<=0)return;
-    ledcAttachPin(cfg::SPEAKER,channel);speakerInitialized=true;
-  }
-  ledcWrite(channel,enabled?512:0);
+  // Buzzer ativo: oscilador interno. Apenas liga/desliga, sem PWM/LEDC.
+  digitalWrite(cfg::SPEAKER,speakerLevel(enabled));
   speakerActive=enabled;
 }
 uint32_t flowWindowAt=0,flowPulses=0,lastPulseTotal=0;
@@ -280,7 +285,7 @@ void houseLoop(uint32_t now){
   uint8_t codes[4],n=0;
   for(uint8_t i=0;i<4;i++)if(faults&(1<<i))codes[n++]=i+1;
   digitalWrite(cfg::LED_FAULT,n&&burst(now%7000,codes[(now/7000)%n])?HIGH:LOW);
-  // Apenas circuito de acionamento validado deve ser conectado ao pino SPEAKER.
+  // Modulo ativo validado: bipe de 150 ms a cada 10 s durante falha nao silenciada.
   setSpeaker(faults&&!alarmMuted&&(now%10000)<150);
   endpointEvents(now);
 }
@@ -297,13 +302,14 @@ void tankLoop(uint32_t now){
   endpointEvents(now);
 }
 void setup(){
+  if(ROLE==House)beginSpeaker();
   if(ROLE==Pump){digitalWrite(cfg::RELAY,cfg::RELAY_ACTIVE_HIGH?LOW:HIGH);pinMode(cfg::RELAY,OUTPUT);}
   Serial.begin(115200);
   bootId=(uint64_t(esp_random())<<32)|esp_random();if(!bootId)bootId=1;
   esp_task_wdt_init(3,true);esp_task_wdt_add(nullptr);
   if(ROLE==House){
     switchInput.begin();buttonInput.begin();offObserved=!switchInput.stable;
-    pinMode(cfg::LED_PUMP,OUTPUT);pinMode(cfg::LED_FAULT,OUTPUT);pinMode(cfg::SPEAKER,OUTPUT);
+    pinMode(cfg::LED_PUMP,OUTPUT);pinMode(cfg::LED_FAULT,OUTPUT);
     digitalWrite(cfg::LED_PUMP,HIGH);digitalWrite(cfg::LED_FAULT,HIGH);
     delay(500);digitalWrite(cfg::LED_PUMP,LOW);digitalWrite(cfg::LED_FAULT,LOW);
   }else if(ROLE==Tank){
@@ -321,6 +327,7 @@ void setup(){
                 cfg::OUTPUT_ENABLED?"HABILITADA":"DESABILITADA",cfg::keyReady()?"privada":"BANCADA");
   Serial.printf("firmware=%s manualMaxSeg=%lu som=%s\n",cfg::VERSION,
                 (unsigned long)(cfg::MANUAL_MAX_MS/1000),cfg::SPEAKER_ENABLED?"ATIVO":"DESABILITADO");
+  if(ROLE==House)Serial.printf("buzzer=ATIVO_NIVEL_BAIXO GPIO=%d repouso=HIGH\n",cfg::SPEAKER);
   if(ROLE==Pump&&cfg::RELAY_BENCH_ENABLED)
     Serial.printf("RELE_BANCADA=HABILITADO - BORNES VAZIOS, SEM CONTATOR/MOTOR\n");
 }

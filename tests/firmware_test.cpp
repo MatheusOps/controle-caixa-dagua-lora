@@ -14,18 +14,43 @@ int main(){
   timed.house(false,true,600100);timed.tick(600100);
   assert(!timed.running&&(timed.faults&TimeLimit));
  }
- // Bancada: audio desabilitado nao toca nem inicializa PWM.
- for(int i=0;i<1000;i++)setSpeaker(false);
- for(int i=0;i<1000;i++)setSpeaker(true);
- assert(pwmSetupCalls==0&&pwmWriteCalls==0);
- // Audio habilitado: uma inicializacao, duty apenas nas transicoes, nunca tone/noTone.
- setSpeaker(false,true);assert(pwmSetupCalls==0);
- for(int i=0;i<1000;i++)setSpeaker(true,true);
- assert(pwmSetupCalls==1&&pwmAttachCalls==1&&pwmWriteCalls==1&&pwmDuty==512);
- for(int i=0;i<1000;i++)setSpeaker(false,true);
- assert(pwmSetupCalls==1&&pwmWriteCalls==2&&pwmDuty==0);
- setSpeaker(true,true);setSpeaker(false,true);
- assert(pwmSetupCalls==1&&pwmWriteCalls==4&&toneCalls==0&&noToneCalls==0);
+ // Regressao: modulo ativo LOW, silencio antes de OUTPUT e nenhum PWM.
+ pinEvents.clear();speakerInitialized=false;speakerActive=false;
+ beginSpeaker();
+ if constexpr(ROLE==House){
+   assert(cfg::SPEAKER_ENABLED&&cfg::SPEAKER_ACTIVE_LOW);
+   assert(pinEvents.size()==2);
+   assert(!pinEvents[0].mode&&pinEvents[0].pin==cfg::SPEAKER&&pinEvents[0].value==HIGH);
+   assert(pinEvents[1].mode&&pinEvents[1].value==OUTPUT);
+   assert(fakePins[cfg::SPEAKER]==HIGH&&!speakerActive);
+   for(int i=0;i<1000;i++)setSpeaker(false);
+   assert(pinEvents.size()==2);
+   setSpeaker(true);assert(speakerActive&&fakePins[cfg::SPEAKER]==LOW);
+   for(int i=0;i<1000;i++)setSpeaker(true);
+   assert(pinEvents.size()==3);
+   setSpeaker(false);assert(!speakerActive&&fakePins[cfg::SPEAKER]==HIGH);
+   setSpeaker(true);setSpeaker(true,false);
+   assert(!speakerActive&&fakePins[cfg::SPEAKER]==HIGH);
+   // Uma falha nova toca; passado o pulso fica silencioso; silenciamento persiste.
+   fakePins[cfg::SWITCH]=fakePins[cfg::BUTTON]=HIGH;
+   switchInput.stable=switchInput.raw=false;
+   buttonInput.stable=buttonInput.raw=false;
+   runningKnown=true;lastPumpAt=100;remoteFaults=Sensor;
+   alarmPrevious=0;alarmMuted=false;
+   houseLoop(100);assert(speakerActive&&fakePins[cfg::SPEAKER]==LOW);
+   houseLoop(150);assert(!speakerActive&&fakePins[cfg::SPEAKER]==HIGH);
+   alarmMuted=true;houseLoop(10000);assert(!speakerActive);
+   remoteFaults=Sensor|TimeLimit;houseLoop(10001);assert(speakerActive&&!alarmMuted);
+   remoteFaults=0;houseLoop(10002);assert(!speakerActive);
+   // Reset do estado de teste antes da integracao de protocolo existente.
+   runningKnown=false;remoteFaults=0;alarmPrevious=0;alarmMuted=false;
+ }else{
+   assert(!cfg::SPEAKER_ENABLED);
+   setSpeaker(true,true);setSpeaker(false);
+   assert(pinEvents.empty()&&!speakerInitialized);
+ }
+ assert(pwmSetupCalls==0&&pwmAttachCalls==0&&pwmWriteCalls==0);
+ assert(toneCalls==0&&noToneCalls==0);
  // O decoder e a verificacao HMAC rejeitam alteracao de conteudo.
  Frame f;f.src=ROLE==Pump?House:Pump;f.dst=ROLE;f.kind=Reply;
  f.boot=11;f.pumpBoot=22;f.seq=1;f.challenge=33;f.command=1;

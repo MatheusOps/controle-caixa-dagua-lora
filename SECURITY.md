@@ -18,6 +18,6 @@ HMAC-SHA256 usa tag truncada de 16 bytes, sem criptografia da telemetria. Há se
 - Falta de fluxo na caixa não substitui proteção contra funcionamento a seco junto da bomba.
 - Manual ignora sensores e pode transbordar ou operar sem água. Dez minutos é teto configurado, não garantia hidráulica.
 - Relé/contator soldado exige meio físico independente de interrupção.
-- Som desabilitado: o alto-falante de 17,4 Ω não foi aprovado para ligação direta ao GPIO.
+- Na 0.5, som ativo somente na CASA com módulo buzzer de três pinos, VCC em 3V3 e entrada I/O em GPIO3, ativo LOW. O alto-falante antigo de 17,4 Ω continua excluído.
 
 Problemas conhecidos: [PENDENCIAS.md](docs/PENDENCIAS.md). Não incluir credenciais em issues, logs ou capturas.

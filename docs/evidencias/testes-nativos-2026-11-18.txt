@@ -1,0 +1,15 @@
+Revisão 0.5, 18/11/2026
+Comando: bash tests/run.sh
+Exit code: 0
+
+Policy / protocol tests passed
+57 assertions
+Firmware role 1: integration / authentication passed
+Firmware role 2: integration / authentication passed
+Firmware role 3: integration / authentication passed
+Firmware role 3: integration / authentication passed
+
+ASan e UBSan habilitados; LeakSanitizer desabilitado conforme script.
+Buzzer: inicialização HIGH antes de OUTPUT, acionamento LOW, silêncio HIGH,
+nenhum PWM/tone, teste de pulso/silenciamento e isolamento dos demais papéis.
+Sem placas conectadas neste ambiente; integração física da 0.5 ainda pendente.

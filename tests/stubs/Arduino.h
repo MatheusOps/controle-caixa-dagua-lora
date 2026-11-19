@@ -3,6 +3,7 @@
 #include <cstddef>
 #include <cstring>
 #include <cstdio>
+#include <vector>
 #define IRAM_ATTR
 #define HIGH 1
 #define LOW 0
@@ -15,8 +16,10 @@ inline int fakePins[32]={};
 inline uint32_t millis(){return fakeNow;}
 inline void delay(uint32_t ms){fakeNow+=ms;}
 inline int digitalRead(int pin){return fakePins[pin];}
-inline void digitalWrite(int pin,int value){fakePins[pin]=value;}
-inline void pinMode(int,int){}
+struct PinEvent { bool mode; int pin,value; };
+inline std::vector<PinEvent> pinEvents;
+inline void digitalWrite(int pin,int value){pinEvents.push_back({false,pin,value});fakePins[pin]=value;}
+inline void pinMode(int pin,int mode){pinEvents.push_back({true,pin,mode});}
 inline int digitalPinToInterrupt(int p){return p;}
 inline void attachInterrupt(int,void(*)(),int){}
 inline void noInterrupts(){}
