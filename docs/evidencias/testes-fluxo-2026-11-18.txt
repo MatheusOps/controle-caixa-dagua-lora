@@ -1,0 +1,10 @@
+Firmware 0.5.3
+Comando: bash tests/run.sh
+Policy / protocol tests passed
+99 assertions
+Firmware role 1: integration / authentication passed
+Firmware role 2: integration / authentication passed
+Firmware role 3: integration / authentication passed
+Firmware role 3 (RELAY_BENCH_TEST=1): integration / authentication passed
+
+Tempo simulado. Fronteiras 120s/30s e partida automatica sem cooldown aprovadas; compilacao ESP32 e ensaio fisico pendentes.

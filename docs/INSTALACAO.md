@@ -55,7 +55,7 @@ Troque porta conforme a placa. Inicialização informa ID, rádio, saída físic
 
 Chave GPIO1–GND, botão GPIO0–GND. Com chave aberta e BOMBA reconhecida, clique solicita manual; outro cancela. Aguarde intervalo mínimo desde a última parada. Para automático, passe por aberto e depois fechado após comunicação; chave já fechada no boot não habilita sozinha.
 
-Se aparecer `manual=1 bomba=0`, pode haver partida pendente pelo intervalo de 60 s. Segundo clique cancela. Se `manual=0` persistir após um único clique ao trocar de modo, preserve os logs: há uma pendência aberta, não trate tudo como espera normal.
+Na 0.5.3 não há intervalo mínimo entre partidas. Se aparecer `manual=1 bomba=0`, conferir comunicação, confirmação e proteções; segundo clique cancela. Se `manual=0` persistir após um único clique ao trocar de modo, preserve os logs: há uma pendência aberta, não trate tudo como espera normal.
 
 ## Diagnóstico rápido
 

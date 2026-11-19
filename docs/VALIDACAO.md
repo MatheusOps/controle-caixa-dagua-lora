@@ -100,3 +100,9 @@ Usuário confirmou que o buzzer passou a funcionar após mudar VCC de 5 V para 3
 `bash tests/run.sh`: aprovado (99 verificações de política/protocolo; CASA, CAIXA, BOMBA e BOMBA bancada). Casos novos verificam reconhecimento ON→OFF, falhas Sensor/TimeLimit/Communication histórica, preservação de Actuator/comunicação atual, rejeição de comando antigo e heartbeat como rearme, bomba parada com demanda em OFF, manual sem espera entre partidas e intervalo automático preservado. Limites de 4 h automático e 10 min manual continuam cobertos em tempo simulado.
 
 Não realizado: compilação ESP32 da 0.5.2, gravação e testes físicos das mudanças. P01 precisa de confirmação física; P02 segue aberta.
+
+## Atualização 0.5.3 — 18/11/2026
+
+`bash tests/run.sh` aprovado: 99 verificações de política/protocolo e quatro integrações. Simulação com parâmetros reais confirma partida automática sem cooldown, ausência de fluxo até 120 s, perda posterior por 30 s contínuos, chegada de fluxo antes do limite inicial, recuperação zerando contador e parada por cheio/OFF. Filtro de boia 2 s, requisitos de comunicação/rearme e limites 4 h/10 min preservados.
+
+Não realizado: compilação ESP32 desta revisão, gravação ou ensaio hidráulico. Os tempos propostos não foram validados com a bomba real; usuário não forneceu tempo medido de chegada da água.

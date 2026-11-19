@@ -33,6 +33,40 @@ int main(){
   timed.house(true,false,end+1);timed.tank(true,true,true,end+1);timed.tick(end+1);
   assert(!timed.running&&timed.locked);
  }
+ // Parametros reais 0.5.3: automatico sem espera e tolerancia 120s/30s.
+ {
+  const auto configured=[](){
+    PumpPolicy p;
+    p.limits={cfg::LEASE_MS,cfg::START_FLOW_MS,cfg::LOST_FLOW_MS,cfg::MANUAL_MAX_MS,
+              cfg::AUTO_MAX_MS,cfg::EXTRA_FILL_MS,cfg::MIN_OFF_MS};return p;
+  };
+  const auto refresh=[](PumpPolicy& p,uint32_t t,bool demand,bool flow){
+    p.house(true,false,t);p.tank(demand,flow,true,t);p.tick(t);
+  };
+  assert(cfg::MIN_OFF_MS==0&&cfg::START_FLOW_MS==120000&&cfg::LOST_FLOW_MS==30000);
+  assert(Limits{}.minOff==0&&Limits{}.startFlow==120000&&Limits{}.lostFlow==30000);
+  auto p=configured();refresh(p,100,true,true);assert(p.running);
+  refresh(p,101,false,true);assert(!p.running);
+  refresh(p,102,true,false);assert(p.running&&p.startedAt==102);
+  // Sem fluxo desde a partida: nao dispara antes de 120s; dispara no limite.
+  refresh(p,60102,true,false);assert(p.running);
+  refresh(p,120101,true,false);assert(p.running);
+  refresh(p,120102,true,false);assert(!p.running&&p.locked&&(p.faults&Sensor));
+  // Fluxo recebido pouco antes do limite inicial muda para monitoracao de perda.
+  p=configured();refresh(p,100,true,false);
+  refresh(p,60100,true,false);refresh(p,120099,true,true);
+  assert(p.running&&p.state==State::Filling);
+  refresh(p,120100,true,false);assert(p.running);
+  refresh(p,150099,true,false);assert(p.running);
+  refresh(p,150100,true,false);assert(!p.running&&(p.faults&Sensor));
+  // Fluxo retomado zera a contagem de falta; cheio e OFF ainda param de imediato.
+  p=configured();refresh(p,100,true,true);refresh(p,200,true,false);
+  refresh(p,30199,true,true);assert(p.running&&!p.trackingNoFlow);
+  refresh(p,30200,true,false);refresh(p,60199,true,false);assert(p.running);
+  refresh(p,60199,false,false);assert(!p.running&&p.faults==None);
+  refresh(p,60201,true,true);assert(p.running);
+  p.house(false,false,60202);p.tick(60202);assert(!p.running);
+ }
  // Regressao: modulo ativo LOW, silencio antes de OUTPUT e nenhum PWM.
  pinEvents.clear();speakerInitialized=false;speakerActive=false;
  beginSpeaker();

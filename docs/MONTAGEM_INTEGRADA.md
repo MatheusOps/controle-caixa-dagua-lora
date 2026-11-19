@@ -70,10 +70,10 @@ Instalar FS300A no ramal com fluxo dentro da faixa indicada de 1–60 L/min. Tan
 ## Um teste integrado
 
 1. Alimentar os três nós com a chave AUTO desligada. Aguardar reconhecimento de casa e caixa.
-2. Com todos os bornes do relé vazios, dar um clique manual: LED 1 da casa, LED IN1 do módulo e clique mecânico devem acompanhar comando=1. Outro clique desliga. Respeitar intervalo mínimo de 60 s.
+2. Com todos os bornes do relé vazios, dar um clique manual: LED 1 da casa, LED IN1 do módulo e clique mecânico devem acompanhar comando=1. Outro clique desliga. Na 0.5.3 não há espera mínima entre partidas.
 3. Para AUTO: boia na posição de demanda e fluxo disponível no sensor quando a partida for simulada. A chave precisa passar por OFF->ON com comunicação válida. O firmware só vê fluxo quando água realmente gira o sensor.
 4. Levar boia à posição de cheio: comando e relé desligam (enchimento adicional zero).
-5. Se não houver água circulando pelo sensor na bancada, uma partida AUTO termina por falta de fluxo após o prazo de 30 s demonstrativo. Isso é esperado, não contornar para produção.
+5. Se não houver água circulando pelo sensor na bancada, uma partida AUTO termina por falta de fluxo após o prazo inicial de 120 s (0.5.3), ainda sem calibração hidráulica. Isso é esperado, não contornar para produção.
 6. A sessão manual permite confirmar o relé sem depender de água, boia ou ESP da caixa. Continua limitada a 10 min e depende da casa.
 
 Os testes de rádio, botão e tempo já realizados não precisam ser repetidos separadamente para iniciar esta bancada. A integração do relé e dos sinais elétricos precisa ser confirmada antes de potência. Esta versão NÃO libera uso com motor: faltam dados do contator, proteções locais e validação dos tempos hidráulicos.

@@ -29,3 +29,5 @@ Portas históricas: CASA COM6, CAIXA COM7, BOMBA COM3; podem mudar. Anexos fotog
 ## Continuidade — 18/11/2026
 
 Boia e FS300A responderam no monitor (teste por sopro); retorno da boia confirmado. Adaptador com 1 kΩ de +5 V ao amarelo, divisor 5 kΩ/10 kΩ e sinal medido em 3,17 V. Usuário comprou módulo buzzer de três pinos, confirmou som com I/O no GND em alimentação 3,3 V e informou tudo conectado. Firmware 0.5 habilita o buzzer ativo LOW na CASA. Isso substitui a decisão antiga de adiar o som; o alto-falante de 17,4 Ω permanece excluído. Integração com o firmware 0.5 ainda aguarda confirmação física.
+
+Atualização 0.5.3: usuário pediu partida automática sem espera e mais tolerância de fluxo. Aplicado MIN_OFF_MS=0, START_FLOW_MS=120000 e LOST_FLOW_MS=30000; filtro de boia 2 s preservado. Prazos ainda não validados com água.

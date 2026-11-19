@@ -7,8 +7,8 @@ inline bool newer(uint32_t a,uint32_t b) { return int32_t(a-b)>0; }
 enum class State:uint8_t { Stopped, AutoWaiting, Starting, Filling, Extra, Manual, Locked };
 enum Fault:uint16_t { None=0, Communication=1, Sensor=2, TimeLimit=4, Actuator=8 };
 struct Limits {
-  uint32_t lease=75000, startFlow=30000, lostFlow=5000, manualMax=60000;
-  uint32_t autoMax=14400000, extra=0, minOff=60000;
+  uint32_t lease=75000, startFlow=120000, lostFlow=30000, manualMax=60000;
+  uint32_t autoMax=14400000, extra=0, minOff=0;
 };
 struct PumpPolicy {
   Limits limits;

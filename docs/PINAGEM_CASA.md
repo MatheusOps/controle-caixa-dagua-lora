@@ -36,7 +36,7 @@ A chave e o botão são contatos secos; não ligar 5 V, 3V3 ou rede elétrica ne
 - Botão em manual: um clique solicita ligar; outro solicita parar, inclusive durante espera de partida.
 - Botão em automático: silencia o alarme; não força partida.
 - Trocar a chave cancela sessão manual.
-- Manual tem limite de 10 minutos contado na BOMBA. O intervalo mínimo entre partidas continua 60 s.
+- Manual tem limite de 10 minutos contado na BOMBA. Na 0.5.3 não há intervalo mínimo entre partidas no manual nem no automático; debounce de 50 ms permanece.
 - LED 1 pisca duas vezes ao habilitar AUTO, fica apagado aguardando e acende quando há comando de bombeamento confirmado e recente. Sem retorno físico, não prova motor funcionando.
 - LED 2 usa 1/2/3/4 flashes para comunicação/sensores/tempo/atuador. A categoria numérica do monitor é máscara binária: falhas=4 significa tempo; o LED faz 3 flashes para essa categoria.
 

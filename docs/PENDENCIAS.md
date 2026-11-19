@@ -8,7 +8,7 @@ Atualização: 18/11/2026. Revisão 0.5.2 reconhece falhas em ON→OFF e remove 
 
 **Prioridade alta — relatado pelo usuário, causa não confirmada.** Manual liga; habilitar automático cancela; ao desligar automático e clicar para manual, às vezes não aparece pedido e seria necessário outro clique.
 
-Esperado na 0.5.2: clique único registra pedido sem espera de 60 s no manual; outro clique cancela. Filtragem de 50 ms preservada. Investigar com logs dos dois nós e timestamps: bordas filtradas, troca de modo, ID de comando, estado pendente e confirmação. Distinguir espera de 60 s e log de 5 s de perda real do evento. O código `applyPumpInfo()` pode cancelar pedido quando recebe confirmação sem Running/Manual; essa interação merece teste, mas não constitui causa demonstrada.
+Esperado na 0.5.2: clique único registra pedido sem espera de 60 s no manual; outro clique cancela. Filtragem de 50 ms preservada. Investigar com logs dos dois nós e timestamps: bordas filtradas, troca de modo, ID de comando, estado pendente e confirmação. Na 0.5.3 não há espera mínima; distinguir filtro de 50 ms, latência de rádio e log de 5 s de perda real do evento. O código `applyPumpInfo()` pode cancelar pedido quando recebe confirmação sem Running/Manual; essa interação merece teste, mas não constitui causa demonstrada.
 
 **Aceite:** sequência repetível manual→AUTO→OFF→clique deixa pedido registrado uma vez, inicia sem espera mínima no manual quando permitido e segundo clique cancela, sem partida por mensagem antiga.
 

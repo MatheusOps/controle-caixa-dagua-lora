@@ -2,7 +2,7 @@
 #include <stdint.h>
 
 namespace cfg {
-constexpr const char* VERSION="0.5.2";
+constexpr const char* VERSION="0.5.3";
 // Modulo ativo confirmado pelo usuario: VCC=3V3, GND=GND, I/O=GPIO3.
 // LOW apita e HIGH silencia. Som habilitado somente no firmware CASA.
 #if defined(NODE_ROLE) && NODE_ROLE == 1
@@ -41,11 +41,11 @@ constexpr uint32_t DEBOUNCE_MS=50, FLOAT_STABLE_MS=2000;
 constexpr uint32_t FLOW_WINDOW_MS=1000;
 constexpr uint32_t MIN_FLOW_PULSES=2;
 // Valores demonstrativos para bancada; NAO sao limites validados da bomba.
-constexpr uint32_t START_FLOW_MS=30000, LOST_FLOW_MS=5000;
+constexpr uint32_t START_FLOW_MS=120000, LOST_FLOW_MS=30000;
 constexpr uint32_t MANUAL_MAX_MS=10UL*60UL*1000UL; // 10 min nesta bancada
 constexpr uint32_t AUTO_MAX_MS=14400000; // 4 h, limite solicitado pelo usuario; validacao hidraulica pendente
 constexpr uint32_t EXTRA_FILL_MS=0; // habilitar so depois de medir a reserva
-constexpr uint32_t MIN_OFF_MS=60000, FEEDBACK_MS=1500;
+constexpr uint32_t MIN_OFF_MS=0, FEEDBACK_MS=1500;
 // Substituir os 32 bytes pelo MESMO segredo aleatorio nos tres firmwares.
 // A chave vazia so e permitida na bancada com a saida fisica desabilitada.
 constexpr uint8_t KEY[32]={0};

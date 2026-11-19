@@ -34,3 +34,10 @@ Reconstruído da conversa e do ZIP. Não contém fontes de cada revisão antiga 
 - Removida espera de 60 s entre partidas no manual, por solicitação do usuário. Automático mantém 60 s, botão/chave mantêm debounce de 50 ms, manual mantém 10 min e automático 4 h.
 - Testes nativos: 99 verificações de política/protocolo e quatro integrações aprovadas. Inclui parada/limpeza, não partida por boia em OFF, replay, heartbeat, proteção do atuador e nova partida manual sem espera.
 - Regravar BOMBA no mesmo ambiente anterior; CASA/CAIXA compatíveis. Compilação ESP32 e validação física destas mudanças pendentes.
+
+## 0.5.3 — 18/11/2026
+
+- Removida espera mínima entre partidas automáticas: MIN_OFF_MS=0. Mantidos filtro da boia em 2 s, debounce de 50 ms e requisitos de comunicação/sensores/rearme.
+- Tolerância inicial de fluxo: 30 s → 120 s. Perda de fluxo após confirmação: 5 s → 30 s contínuos, com reinício da contagem se o fluxo retornar.
+- Regressões com parâmetros reais cobrem nova partida sem espera, fronteiras de 120/30 s, chegada tardia, retorno de fluxo, cheio e OFF. 99 verificações de política/protocolo e quatro integrações aprovadas.
+- Regravar somente BOMBA; manual de 10 min e automático de 4 h preservados. Compilação ESP32 e ensaios físicos com água pendentes.

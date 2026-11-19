@@ -31,11 +31,11 @@ Se ESP usa USB do PC e relé usa fonte externa, não unir os positivos de 5 V; u
 | REPLY_WINDOW_MS / STATUS_MS | 4.000 / 5.000 ms | Configuração de protocolo |
 | DEBOUNCE_MS / FLOAT_STABLE_MS | 50 / 2.000 ms | Filtro de botão / boia |
 | FLOW_WINDOW_MS / MIN_FLOW_PULSES | 1.000 ms / 2 pulsos | Ajustar ao ramal real |
-| START_FLOW_MS / LOST_FLOW_MS | 30.000 / 5.000 ms | Demonstrativos, sem calibração hidráulica |
+| START_FLOW_MS / LOST_FLOW_MS | 120.000 / 30.000 ms | Até 2 min para fluxo inicial / 30 s sem fluxo depois; validar com água |
 | MANUAL_MAX_MS | 600.000 ms | Simulado; teste físico completo de 10 min pendente |
 | AUTO_MAX_MS | 14.400.000 ms = 4 h | Solicitado pelo usuário; teste hidráulico pendente |
 | EXTRA_FILL_MS | 0 | Sem atraso adicional |
-| MIN_OFF_MS / FEEDBACK_MS | 60.000 / 1.500 ms | Intervalo somente no automático / retorno opcional |
+| MIN_OFF_MS / FEEDBACK_MS | 0 / 1.500 ms | Sem espera entre partidas / retorno opcional |
 | OUTPUT_ENABLED / COMMISSIONING_VALIDATED | false / false | Produção desabilitada |
 | RELAY_BENCH_ENABLED | Condicional à compilação | true somente em `bomba_bancada` |
 | SPEAKER_ENABLED / SPEAKER_ACTIVE_LOW | true na CASA / true | Buzzer ativo: LOW liga e HIGH desliga |

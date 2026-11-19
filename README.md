@@ -1,14 +1,20 @@
 # Controle de caixa d’água com ESP32-C3 e LoRa
 
-Três ESP32-C3 (**CASA**, **CAIXA** e **BOMBA**) comunicam-se por LoRa para monitorar e comandar o enchimento de uma caixa d’água. Firmware **0.5.2**, baseado no ZIP 0.4; automático com limite de **4 horas**, reconhecimento de falhas em ON→OFF e manual sem espera entre partidas em **18/11/2026**. Para aplicar estas mudanças, regrave a **BOMBA**, usando o mesmo ambiente que ela já utiliza; CASA e CAIXA continuam compatíveis. O manual permanece em 10 minutos.
+Três ESP32-C3 (**CASA**, **CAIXA** e **BOMBA**) comunicam-se por LoRa para monitorar e comandar o enchimento de uma caixa d’água. Firmware **0.5.3**, baseado no ZIP 0.4; automático com limite de **4 horas**, reconhecimento de falhas em ON→OFF e nenhum intervalo mínimo entre partidas em **18/11/2026**. Para aplicar estas mudanças, regrave a **BOMBA**, usando o mesmo ambiente que ela já utiliza; CASA e CAIXA continuam compatíveis. O manual permanece em 10 minutos.
 
 **Situação: protótipo de bancada.** Comunicação e comando manual do relé foram confirmados no histórico do usuário. Hidráulica, contator, proteções e motor ainda não têm validação registrada. A revisão 0.5 habilita o buzzer ativo LOW da CASA; regras da BOMBA e protocolo não foram alterados.
+
+## Atualização 0.5.3 — automático e tolerância de fluxo
+
+Com AUTO armado e comunicação/sensores válidos, demanda da boia inicia a bomba sem espera mínima entre partidas (`MIN_OFF_MS=0`). A boia ainda precisa de 2 s estáveis; transmissão e reconhecimento por LoRa têm latência. Após ligar, há até **120 s** para aparecer fluxo; depois de confirmado, uma ausência contínua de **30 s** desliga e bloqueia por Sensor. Se o fluxo retornar antes disso, a contagem é zerada. Cheio ou OFF continuam mandando parar sem aguardar esses prazos. Falhas bloqueadas continuam exigindo reconhecimento; a revisão não autoriza partidas sem comunicação.
+
+Tempos escolhidos para atender ao pedido do usuário; testes físicos com água e compatibilidade com operação a seco da bomba ainda pendentes. Regravar somente **BOMBA**, no ambiente já usado. Manual 10 min e automático 4 h preservados.
 
 ## Atualização 0.5.2 — reconhecimento de falhas e manual
 
 Passar a chave de ON para OFF para a bomba, cancela o pedido manual e limpa falhas memorizadas de sensor, tempo e comunicação já restabelecida. Falha de atuador continua bloqueada; perda de comunicação ainda ativa continua indicada. A limpeza acontece quando a BOMBA recebe o novo comando. Permanecer em OFF não limpa falhas repetidamente.
 
-No manual, um novo clique pode ligar novamente sem esperar 60 s; o segundo cancela. O automático mantém intervalo mínimo de 60 s. Botão e chave continuam filtrados em 50 ms, e há latência do rádio. Regravar somente a **BOMBA**, no mesmo ambiente utilizado antes; CASA e CAIXA são compatíveis.
+No manual, um novo clique pode ligar novamente sem esperar 60 s; o segundo cancela. Na 0.5.2 o automático mantinha 60 s; a 0.5.3 também remove essa espera. Botão e chave continuam filtrados em 50 ms, e há latência do rádio. Regravar somente a **BOMBA**, no mesmo ambiente utilizado antes; CASA e CAIXA são compatíveis.
 
 ## Atualização 0.5.1 — limite automático
 

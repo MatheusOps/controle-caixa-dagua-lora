@@ -27,7 +27,7 @@
 | OFF e um clique | Manual temporário mesmo sem resposta da CAIXA |
 | Segundo clique | Parada; mensagens repetidas não religam |
 | Aguarde 10 min no manual de bancada | Tempo máximo interrompe; não renova por heartbeat |
-| Clique durante espera de intervalo entre partidas | Pedido fica pendente; segundo clique cancela |
+| Parar e solicitar nova partida em seguida | Sem espera mínima na 0.5.3; segundo clique cancela |
 
 Pulsos de teste devem respeitar 3,3 V e usar GND comum, nunca rede elétrica. O LED indica comando lógico, não motor. Nos ambientes normais a saída física está desabilitada; `bomba_bancada` permite o relé vazio, sem contator/motor.
 
@@ -64,7 +64,7 @@ No rádio real há interferência, perdas e atrasos; medir o pior caso. Pedido d
 - Ajustar início/fim da boia; medir reserva até extravasor. Atraso adicional fica zero até essa medição.
 - Validar proteção contra seco junto da bomba. Se chegada da água demora mais que o tempo de seco permitido, o sensor da caixa não resolve essa proteção.
 - Medir tempo de enchimento com consumo normal e com consumo máximo esperado; definir limite por ciclo.
-- Ajustar intervalo entre partidas e limite de regime de trabalho ao fabricante. Esta versão implementa intervalo mínimo; NÃO implementa contador de partidas por hora.
+- Ajustar intervalo entre partidas e limite de regime de trabalho ao fabricante. A 0.5.3 não impõe intervalo mínimo e não implementa contador de partidas por hora.
 
 ## Antes de liberar o relé real
 
@@ -83,3 +83,12 @@ Um limite manual de dez minutos não é automaticamente seguro: a caixa pode já
 `bash tests/run.sh`
 
 Os testes nativos verificam a política/protocolo com sanitizadores de memória/comportamento. Testes não substituem medição de hardware, ensaio do quadro ou validação hidráulica. Ver `VALIDACAO.md` para o resultado desta entrega.
+
+## Tempos 0.5.3 — ensaios a executar em bancada
+
+- AUTO armado, cheio→demanda estável: inicia sem cooldown; filtro de boia continua 2 s, com latência LoRa.
+- Sem fluxo desde a partida: permanece ligada antes de 120 s, desliga/bloqueia no limite.
+- Com fluxo já confirmado: interrupção menor que 30 s não desliga; retorno zera contagem; ausência contínua de 30 s desliga/bloqueia.
+- OFF ou cheio para durante qualquer janela; ON→OFF limpa falha de sensor.
+
+Estes prazos não substituem proteção contra operação a seco e dependem de validação no conjunto real.
