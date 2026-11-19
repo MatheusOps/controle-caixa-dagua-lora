@@ -33,7 +33,7 @@ Se ESP usa USB do PC e relé usa fonte externa, não unir os positivos de 5 V; u
 | FLOW_WINDOW_MS / MIN_FLOW_PULSES | 1.000 ms / 2 pulsos | Ajustar ao ramal real |
 | START_FLOW_MS / LOST_FLOW_MS | 30.000 / 5.000 ms | Demonstrativos, sem calibração hidráulica |
 | MANUAL_MAX_MS | 600.000 ms | Simulado; teste físico completo de 10 min pendente |
-| AUTO_MAX_MS | 11.700.000 ms = 3 h 15 min | Demonstrativo |
+| AUTO_MAX_MS | 14.400.000 ms = 4 h | Solicitado pelo usuário; teste hidráulico pendente |
 | EXTRA_FILL_MS | 0 | Sem atraso adicional |
 | MIN_OFF_MS / FEEDBACK_MS | 60.000 / 1.500 ms | Intervalo demonstrativo / retorno opcional |
 | OUTPUT_ENABLED / COMMISSIONING_VALIDATED | false / false | Produção desabilitada |

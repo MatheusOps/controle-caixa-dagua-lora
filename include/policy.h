@@ -8,7 +8,7 @@ enum class State:uint8_t { Stopped, AutoWaiting, Starting, Filling, Extra, Manua
 enum Fault:uint16_t { None=0, Communication=1, Sensor=2, TimeLimit=4, Actuator=8 };
 struct Limits {
   uint32_t lease=75000, startFlow=30000, lostFlow=5000, manualMax=60000;
-  uint32_t autoMax=11700000, extra=0, minOff=60000;
+  uint32_t autoMax=14400000, extra=0, minOff=60000;
 };
 struct PumpPolicy {
   Limits limits;

@@ -14,6 +14,25 @@ int main(){
   timed.house(false,true,600100);timed.tick(600100);
   assert(!timed.running&&(timed.faults&TimeLimit));
  }
+ // Limite automatico real: nao interromper em 3h15, desligar/bloquear em 4h.
+ {
+  PumpPolicy timed;timed.limits.autoMax=cfg::AUTO_MAX_MS;
+  assert(cfg::AUTO_MAX_MS==14400000);
+  assert(timed.limits.autoMax==Limits{}.autoMax);
+  const uint32_t started=100;
+  timed.house(true,false,started);timed.tank(true,true,true,started);timed.tick(started);
+  assert(timed.running);
+  for(uint32_t delta : {11700000u,14399999u}){
+    uint32_t t=started+delta;
+    timed.house(true,false,t);timed.tank(true,true,true,t);timed.tick(t);
+    assert(timed.running&&!(timed.faults&TimeLimit));
+  }
+  uint32_t end=started+14400000;
+  timed.house(true,false,end);timed.tank(true,true,true,end);timed.tick(end);
+  assert(!timed.running&&timed.locked&&(timed.faults&TimeLimit));
+  timed.house(true,false,end+1);timed.tank(true,true,true,end+1);timed.tick(end+1);
+  assert(!timed.running&&timed.locked);
+ }
  // Regressao: modulo ativo LOW, silencio antes de OUTPUT e nenhum PWM.
  pinEvents.clear();speakerInitialized=false;speakerActive=false;
  beginSpeaker();

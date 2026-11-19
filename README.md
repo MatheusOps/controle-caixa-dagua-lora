@@ -1,8 +1,12 @@
 # Controle de caixa d’água com ESP32-C3 e LoRa
 
-Três ESP32-C3 (**CASA**, **CAIXA** e **BOMBA**) comunicam-se por LoRa para monitorar e comandar o enchimento de uma caixa d’água. Firmware **0.5**, baseado no ZIP 0.4; atualização de áudio em **18/11/2026**. Regrave somente CASA; protocolo e controle da bomba permanecem compatíveis.
+Três ESP32-C3 (**CASA**, **CAIXA** e **BOMBA**) comunicam-se por LoRa para monitorar e comandar o enchimento de uma caixa d’água. Firmware **0.5.1**, baseado no ZIP 0.4; limite automático atualizado para **4 horas** em **18/11/2026**. Para aplicar este limite, regrave a **BOMBA**, usando o mesmo ambiente que ela já utiliza; CASA e CAIXA continuam compatíveis. O manual permanece em 10 minutos.
 
 **Situação: protótipo de bancada.** Comunicação e comando manual do relé foram confirmados no histórico do usuário. Hidráulica, contator, proteções e motor ainda não têm validação registrada. A revisão 0.5 habilita o buzzer ativo LOW da CASA; regras da BOMBA e protocolo não foram alterados.
+
+## Atualização 0.5.1 — limite automático
+
+A BOMBA desliga e registra `TimeLimit` ao completar quatro horas contínuas no automático. O limite manual permanece em dez minutos. Testes nativos verificam funcionamento após o limite antigo, até um milissegundo antes de quatro horas e desligamento/bloqueio no limite. Ensaio físico de quatro horas e compilação ESP32 desta revisão ainda pendentes.
 
 ## Atualização 0.5 — buzzer da CASA
 

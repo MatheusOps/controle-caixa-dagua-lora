@@ -1,0 +1,5 @@
+Firmware 0.5.1 — limite automático de 4 horas
+Comando: bash tests/run.sh
+Resultado: aprovado, 57 verificações de política/protocolo e quatro integrações.
+Regressão com tempo simulado: segue ligada em 3h15 e em 4h menos 1 ms; desliga e bloqueia em 4h; permanece bloqueada com demanda. Manual de 10 minutos preservado.
+Não realizado: compilação ESP32 e teste físico de quatro horas.

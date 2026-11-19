@@ -6,7 +6,7 @@ using namespace water;
 int checks=0;
 #define CHECK(x) do{assert(x);checks++;}while(0)
 PumpPolicy ready(uint32_t now=100){
-  PumpPolicy p;p.limits={75000,30000,5000,60000,11700000,0,60000};
+  PumpPolicy p;p.limits={75000,30000,5000,60000,14400000,0,60000};
   p.house(true,false,now);p.tank(true,false,true,now);return p;
 }
 int main(){

@@ -19,3 +19,10 @@ Reconstruído da conversa e do ZIP. Não contém fontes de cada revisão antiga 
 - Regressões de inicialização, transições, silêncio, pulso de alarme, desabilitação e isolamento entre papéis.
 - Mantidos pinos de chave/LEDs/rádio, protocolo, políticas e limites. Regravar somente CASA.
 - Registrado teste físico relatado da boia/FS300A e teste direto do buzzer. Integração do buzzer com firmware ainda precisa ser confirmada.
+
+## 0.5.1 — 18/11/2026
+
+- Limite automático ampliado de 3 h 15 min para 4 h (14.400.000 ms), por solicitação do usuário. Manual permanece em 10 min.
+- Configuração e valor padrão da política alinhados; regressão com tempo simulado cobre limite anterior, 4 h menos 1 ms, desligamento e bloqueio em 4 h.
+- Para aplicar, regravar BOMBA no mesmo ambiente já usado. CASA/CAIXA permanecem compatíveis; habilitação da saída física preservada.
+- Testes nativos aprovados; compilação ESP32 e ensaio físico de quatro horas ainda pendentes.
